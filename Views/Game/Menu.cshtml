@@ -1,0 +1,141 @@
+@model Jogo_Bolinhas.Models.ViewModels.MenuViewModel
+@{
+    ViewData["Title"] = "Jogo das Bolinhas - Menu Principal";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="menu-principal">
+    <div class="container">
+        <!-- Logo -->
+        <div class="text-center mb-5">
+            <h1 class="logo">?? BOLINHAS</h1>
+            <p class="lead text-secondary">Organize as cores e divirta-se!</p>
+        </div>
+
+        <!-- Estatísticas do Jogador -->
+        @if (Model.PlayerStats != null && Model.PlayerStats.TotalGamesPlayed > 0)
+        {
+            <div class="card bg-dark text-light mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">?? Suas Estatísticas</h5>
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <div class="h4 text-warning">@Model.PlayerStats.LevelsCompleted</div>
+                            <small>Níveis</small>
+                        </div>
+                        <div class="col-3">
+                            <div class="h4 text-warning">@Model.PlayerStats.TotalStars</div>
+                            <small>Estrelas</small>
+                        </div>
+                        <div class="col-3">
+                            <div class="h4 text-warning">@Model.PlayerStats.TotalPoints</div>
+                            <small>Pontos</small>
+                        </div>
+                        <div class="col-3">
+                            <div class="h4 text-warning">@Model.PlayerStats.BestLevel</div>
+                            <small>Melhor Nível</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Botões Principais -->
+        <div class="menu-botoes">
+            <!-- Continuar/Iniciar -->
+            <a href="@Url.Action("Index", "Game", new { level = Model.LastPlayedLevel })" 
+               class="botao botao-primario">
+                <i class="fas fa-play"></i>
+                @if (Model.PlayerStats?.TotalGamesPlayed > 0)
+                {
+                    <span>Continuar (Nível @Model.LastPlayedLevel)</span>
+                }
+                else
+                {
+                    <span>Iniciar Jogo</span>
+                }
+            </a>
+
+            <!-- Selecionar Nível -->
+            <a href="@Url.Action("Levels", "Game")" class="botao botao-secundario">
+                <i class="fas fa-list"></i>
+                <span>Selecionar Nível</span>
+            </a>
+
+            <!-- Instruções -->
+            <a href="@Url.Action("Instructions", "Game")" class="botao botao-secundario">
+                <i class="fas fa-book"></i>
+                <span>Como Jogar</span>
+            </a>
+
+            <!-- Configurações -->
+            <a href="@Url.Action("Settings", "Game")" class="botao botao-secundario">
+                <i class="fas fa-cog"></i>
+                <span>Configurações</span>
+            </a>
+        </div>
+
+        <!-- Níveis em Destaque -->
+        @if (Model.AvailableLevels.Any())
+        {
+            <div class="mt-5">
+                <h4 class="text-center mb-3">?? Níveis em Destaque</h4>
+                <div class="row">
+                    @foreach (var level in Model.AvailableLevels.Take(6))
+                    {
+                        <div class="col-md-4 col-sm-6 mb-3">
+                            <div class="card bg-secondary">
+                                <div class="card-body text-center p-3">
+                                    <h6 class="card-title">Nível @level.Number</h6>
+                                    <p class="card-text small">@level.Difficulty</p>
+                                    <span class="badge badge-@(level.Difficulty.ToString().ToLower())">
+                                        @level.ColorCount cores
+                                    </span>
+                                    @if (level.IsUnlocked)
+                                    {
+                                        <div class="mt-2">
+                                            <a href="@Url.Action("Index", "Game", new { level = level.Number })" 
+                                               class="btn btn-sm btn-primary">Jogar</a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="mt-2">
+                                            <span class="text-muted">?? Bloqueado</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Efeitos visuais do menu
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animação suave para os botões
+            const botoes = document.querySelectorAll('.botao');
+            botoes.forEach(botao => {
+                botao.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                botao.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Carregar configurações de áudio
+            const audioEnabled = localStorage.getItem('audioEnabled') !== 'false';
+            if (audioEnabled) {
+                // Reproduzir música de menu (se disponível)
+                console.log('?? Menu music enabled');
+            }
+        });
+    </script>
+}

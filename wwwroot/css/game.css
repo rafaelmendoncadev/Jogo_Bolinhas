@@ -1,0 +1,679 @@
+/* Jogo das Bolinhas - CSS Principal */
+
+/* 1. RESET E BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. VARIÁVEIS CSS */
+:root {
+    /* Cores das Bolinhas */
+    --bolinha-azul: #4A90E2;
+    --bolinha-verde: #7ED321;
+    --bolinha-vermelho: #D0021B;
+    --bolinha-amarelo: #F5A623;
+    --bolinha-roxo: #9013FE;
+    --bolinha-laranja: #FF6B35;
+    --bolinha-rosa: #E91E63;
+    --bolinha-ciano: #00BCD4;
+    
+    /* Interface */
+    --bg-primary: #1E1E2E;
+    --bg-secondary: #2A2A3E;
+    --bg-card: #3A3A4E;
+    --tubo-border: #5A5A6E;
+    --tubo-fill: #4A4A5E;
+    --tubo-selected: #FFD700;
+    
+    /* Estados */
+    --success: #4CAF50;
+    --error: #F44336;
+    --warning: #FF9800;
+    --info: #2196F3;
+    
+    /* Texto */
+    --text-primary: #FFFFFF;
+    --text-secondary: #B0B0B0;
+    --text-accent: #FFD700;
+    
+    /* Tipografia */
+    --font-primary: 'Nunito', 'Roboto', Arial, sans-serif;
+    --font-display: 'Fredoka One', 'Comic Sans MS', cursive;
+    
+    /* Sombras */
+    --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.2);
+    --shadow-heavy: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. BODY E LAYOUT GERAL */
+body {
+    font-family: var(--font-primary);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 4. COMPONENTES PRINCIPAIS */
+
+/* Menu Principal */
+.menu-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--text-accent);
+    margin-bottom: 3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.menu-botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Botões */
+.botao {
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    border: none;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-medium);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.botao-primario {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-primary);
+}
+
+.botao-secundario {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 2px solid var(--tubo-border);
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.botao:active {
+    transform: translateY(0);
+}
+
+/* 5. ÁREA DE JOGO */
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--bg-card);
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-medium);
+}
+
+.game-info {
+    display: flex;
+    gap: 2rem;
+    font-size: 1.1rem;
+}
+
+.game-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background: var(--tubo-selected);
+    color: var(--bg-primary);
+}
+
+.btn-icon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+/* Status do Jogo */
+.game-status {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.status-success {
+    background-color: var(--success);
+    color: white;
+}
+
+.status-error {
+    background-color: var(--error);
+    color: white;
+}
+
+.status-warning {
+    background-color: var(--warning);
+    color: white;
+}
+
+.status-info {
+    background-color: var(--info);
+    color: white;
+}
+
+/* 6. TUBOS E BOLINHAS */
+.game-board {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 2rem;
+    min-height: 300px;
+    flex-wrap: wrap;
+}
+
+.tubo {
+    width: 60px;
+    height: 180px;
+    border: 3px solid var(--tubo-border);
+    border-radius: 0 0 15px 15px;
+    background: linear-gradient(180deg, transparent 0%, var(--tubo-fill) 100%);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 5px;
+    gap: 2px;
+}
+
+.tubo:hover {
+    border-color: var(--info);
+}
+
+.tubo.selecionado {
+    border-color: var(--tubo-selected);
+    box-shadow: 0 0 15px var(--tubo-selected);
+}
+
+.tubo.movimento-valido {
+    border-color: var(--success);
+    animation: pulse-green 0.5s ease-in-out;
+}
+
+.tubo.movimento-invalido {
+    border-color: var(--error);
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Estados de movimento */
+.tubo.moving-from {
+    border-color: var(--warning);
+    animation: pulse-orange 0.5s ease-in-out infinite;
+}
+
+.tubo.moving-to {
+    border-color: var(--info);
+    animation: pulse-blue 0.5s ease-in-out infinite;
+}
+
+/* Estados de dica */
+.tubo.hint-from {
+    border-color: var(--text-accent);
+    animation: hint-from 1s ease-in-out 3;
+}
+
+.tubo.hint-to {
+    border-color: var(--success);
+    animation: hint-to 1s ease-in-out 3;
+}
+
+.bolinha {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 
+        inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+        inset 0 3px 6px rgba(255, 255, 255, 0.4),
+        0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.bolinha:hover {
+    transform: scale(1.05);
+}
+
+.bolinha.selecionada {
+    transform: scale(1.1);
+    box-shadow: 
+        inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+        inset 0 3px 6px rgba(255, 255, 255, 0.4),
+        0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+/* Cores das bolinhas */
+.bolinha.red { background: var(--bolinha-vermelho); }
+.bolinha.blue { background: var(--bolinha-azul); }
+.bolinha.green { background: var(--bolinha-verde); }
+.bolinha.yellow { background: var(--bolinha-amarelo); }
+.bolinha.purple { background: var(--bolinha-roxo); }
+.bolinha.orange { background: var(--bolinha-laranja); }
+.bolinha.pink { background: var(--bolinha-rosa); }
+.bolinha.cyan { background: var(--bolinha-ciano); }
+
+/* 7. ANIMAÇÕES */
+@keyframes pulse-green {
+    0%, 100% { 
+        border-color: var(--success); 
+        box-shadow: 0 0 5px var(--success); 
+    }
+    50% { 
+        border-color: var(--success); 
+        box-shadow: 0 0 20px var(--success); 
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+@keyframes pulse-orange {
+    0%, 100% { 
+        border-color: var(--warning); 
+        box-shadow: 0 0 5px var(--warning); 
+    }
+    50% { 
+        border-color: var(--warning); 
+        box-shadow: 0 0 15px var(--warning); 
+    }
+}
+
+@keyframes pulse-blue {
+    0%, 100% { 
+        border-color: var(--info); 
+        box-shadow: 0 0 5px var(--info); 
+    }
+    50% { 
+        border-color: var(--info); 
+        box-shadow: 0 0 15px var(--info); 
+    }
+}
+
+@keyframes hint-from {
+    0%, 100% { 
+        border-color: var(--text-accent); 
+        transform: scale(1);
+    }
+    50% { 
+        border-color: var(--text-accent); 
+        transform: scale(1.05);
+        box-shadow: 0 0 20px var(--text-accent);
+    }
+}
+
+@keyframes hint-to {
+    0%, 100% { 
+        border-color: var(--success); 
+        transform: scale(1);
+    }
+    50% { 
+        border-color: var(--success); 
+        transform: scale(1.05);
+        box-shadow: 0 0 20px var(--success);
+    }
+}
+
+@keyframes mover-bolinha {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* 8. MODAL E OVERLAYS */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-heavy);
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.modal-buttons .botao {
+    width: 100%;
+}
+
+/* Estatísticas de Vitória */
+.victory-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-accent);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 9. PÁGINAS ESPECÍFICAS */
+
+/* Seleção de Níveis */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.level-card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.level-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-heavy);
+    border-color: var(--tubo-border);
+}
+
+.level-card.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.level-card.completed {
+    border-color: var(--success);
+}
+
+.difficulty-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.difficulty-badge.easy { background: var(--success); }
+.difficulty-badge.medium { background: var(--warning); }
+.difficulty-badge.hard { background: var(--error); }
+.difficulty-badge.expert { background: var(--bg-primary); }
+
+/* Instruções */
+.instructions-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.instruction-card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-medium);
+}
+
+.instruction-card h4 {
+    color: var(--text-accent);
+    margin-bottom: 1rem;
+}
+
+/* 10. RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .game-board {
+        gap: 0.5rem;
+        padding: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .tubo {
+        width: 50px;
+        height: 150px;
+    }
+    
+    .bolinha {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .game-info {
+        font-size: 1rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .victory-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .tubo {
+        width: 45px;
+        height: 130px;
+    }
+    
+    .bolinha {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .menu-botoes {
+        max-width: 250px;
+    }
+    
+    .botao {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .game-info {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .info-item {
+        font-size: 0.9rem;
+    }
+}
+
+/* 11. UTILITÁRIOS */
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.hidden { display: none; }
+.visible { display: block; }
+
+/* 12. LOADING E STATES */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--text-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* 13. TRANSIÇÕES E MICRO-INTERAÇÕES */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+/* 14. MODO DARK/LIGHT (preparação para futura implementação) */
+@media (prefers-color-scheme: light) {
+    /* Variáveis para modo claro serão implementadas aqui futuramente */
+}
+
+/* 15. ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus para navegação por teclado */
+.tubo:focus,
+.botao:focus,
+.btn-icon:focus {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
+}
+
+/* Alto contraste para daltônicos */
+@media (prefers-contrast: high) {
+    .bolinha {
+        border: 2px solid white;
+    }
+    
+    .tubo {
+        border-width: 4px;
+    }
+}

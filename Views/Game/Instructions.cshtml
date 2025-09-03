@@ -1,0 +1,249 @@
+@{
+    ViewData["Title"] = "Como Jogar - Jogo das Bolinhas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <!-- Cabeçalho -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">?? Como Jogar</h1>
+        <p class="lead">Aprenda as regras do Jogo das Bolinhas</p>
+    </div>
+
+    <!-- Botão Voltar -->
+    <div class="mb-3">
+        <a href="@Url.Action("Menu", "Game")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Voltar ao Menu
+        </a>
+    </div>
+
+    <!-- Seções de Instruções -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            
+            <!-- Objetivo -->
+            <div class="card bg-dark text-light mb-4">
+                <div class="card-header">
+                    <h4><i class="fas fa-target"></i> Objetivo do Jogo</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        O objetivo é organizar todas as bolinhas coloridas para que cada tubo contenha 
+                        bolinhas de apenas <strong>uma cor</strong>. Quando um tubo estiver cheio com 
+                        4 bolinhas da mesma cor, ele estará completo!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Regras Básicas -->
+            <div class="card bg-dark text-light mb-4">
+                <div class="card-header">
+                    <h4><i class="fas fa-list-ul"></i> Regras Básicas</h4>
+                </div>
+                <div class="card-body">
+                    <ol class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <strong>Movimento Limitado:</strong> Você só pode mover a bolinha que está no <em>topo</em> de um tubo.
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <strong>Cores Compatíveis:</strong> Uma bolinha só pode ser colocada em um tubo vazio ou em um tubo que tenha uma bolinha da <em>mesma cor</em> no topo.
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <strong>Capacidade Limitada:</strong> Cada tubo tem capacidade para no máximo <em>4 bolinhas</em>.
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <strong>Condição de Vitória:</strong> O jogo termina quando todos os tubos com bolinhas estiverem organizados por cor.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Como Jogar -->
+            <div class="card bg-dark text-light mb-4">
+                <div class="card-header">
+                    <h4><i class="fas fa-gamepad"></i> Como Jogar</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-mouse"></i> Com o Mouse</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-hand-pointer text-warning"></i> Clique em um tubo para selecioná-lo</li>
+                                <li><i class="fas fa-hand-pointer text-warning"></i> Clique em outro tubo para mover a bolinha</li>
+                                <li><i class="fas fa-times text-danger"></i> Clique no mesmo tubo para cancelar a seleção</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-keyboard"></i> Com o Teclado</h6>
+                            <ul class="list-unstyled">
+                                <li><kbd>ESC</kbd> - Cancelar seleção</li>
+                                <li><kbd>U</kbd> - Desfazer movimento</li>
+                                <li><kbd>R</kbd> - Reiniciar nível</li>
+                                <li><kbd>H</kbd> - Solicitar dica</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dicas e Estratégias -->
+            <div class="card bg-dark text-light mb-4">
+                <div class="card-header">
+                    <h4><i class="fas fa-lightbulb"></i> Dicas e Estratégias</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>?? Dicas Básicas</h6>
+                            <ul>
+                                <li>Comece organizando as cores que têm mais bolinhas expostas</li>
+                                <li>Use os tubos vazios como "armazenamento temporário"</li>
+                                <li>Pense alguns movimentos à frente</li>
+                                <li>Não tenha medo de desfazer movimentos</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>?? Estratégias Avançadas</h6>
+                            <ul>
+                                <li>Identifique bolinhas "presas" no fundo dos tubos</li>
+                                <li>Crie "pilhas de trabalho" para liberar bolinhas importantes</li>
+                                <li>Priorize completar tubos em vez de apenas organizar</li>
+                                <li>Use o botão de dica quando estiver em dúvida</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistema de Pontuação -->
+            <div class="card bg-dark text-light mb-4">
+                <div class="card-header">
+                    <h4><i class="fas fa-star"></i> Sistema de Pontuação</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="h2">???</div>
+                            <h6>3 Estrelas</h6>
+                            <p class="small">Execução perfeita com poucos movimentos e tempo rápido</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="h2">??</div>
+                            <h6>2 Estrelas</h6>
+                            <p class="small">Boa performance, pode melhorar a eficiência</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="h2">?</div>
+                            <h6>1 Estrela</h6>
+                            <p class="small">Nível completado, mas há espaço para melhoria</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <p class="text-center">
+                        <strong>Pontuação:</strong> Baseada no número de movimentos, tempo gasto e dificuldade do nível.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exemplo Visual -->
+            <div class="card bg-dark text-light mb-4">
+                <div class="card-header">
+                    <h4><i class="fas fa-eye"></i> Exemplo Visual</h4>
+                </div>
+                <div class="card-body text-center">
+                    <p>Situação inicial:</p>
+                    <div class="exemplo-visual mb-3">
+                        <div class="mini-tubo">
+                            <div class="mini-bolinha bg-danger"></div>
+                            <div class="mini-bolinha bg-primary"></div>
+                            <div class="mini-bolinha bg-danger"></div>
+                            <div class="mini-bolinha bg-primary"></div>
+                        </div>
+                        <div class="mini-tubo">
+                            <div class="mini-bolinha bg-primary"></div>
+                            <div class="mini-bolinha bg-danger"></div>
+                            <div class="mini-bolinha bg-primary"></div>
+                            <div class="mini-bolinha bg-danger"></div>
+                        </div>
+                        <div class="mini-tubo"></div>
+                        <div class="mini-tubo"></div>
+                    </div>
+                    
+                    <p>? Após alguns movimentos ?</p>
+                    
+                    <div class="exemplo-visual">
+                        <div class="mini-tubo">
+                            <div class="mini-bolinha bg-danger"></div>
+                            <div class="mini-bolinha bg-danger"></div>
+                            <div class="mini-bolinha bg-danger"></div>
+                            <div class="mini-bolinha bg-danger"></div>
+                        </div>
+                        <div class="mini-tubo">
+                            <div class="mini-bolinha bg-primary"></div>
+                            <div class="mini-bolinha bg-primary"></div>
+                            <div class="mini-bolinha bg-primary"></div>
+                            <div class="mini-bolinha bg-primary"></div>
+                        </div>
+                        <div class="mini-tubo"></div>
+                        <div class="mini-tubo"></div>
+                    </div>
+                    <p class="text-success">? Vitória!</p>
+                </div>
+            </div>
+
+            <!-- Botão para Começar -->
+            <div class="text-center">
+                <a href="@Url.Action("Index", "Game", new { level = 1 })" 
+                   class="btn btn-primary btn-lg">
+                    <i class="fas fa-play"></i> Começar a Jogar!
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .exemplo-visual {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+    .mini-tubo {
+        width: 40px;
+        height: 120px;
+        border: 2px solid #6c757d;
+        border-radius: 0 0 8px 8px;
+        background: #343a40;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        padding: 2px;
+        gap: 1px;
+    }
+
+    .mini-bolinha {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .bg-danger {
+        background-color: #dc3545 !important;
+    }
+
+    .bg-primary {
+        background-color: #007bff !important;
+    }
+
+    kbd {
+        background-color: #495057;
+        border: 1px solid #6c757d;
+        border-radius: 3px;
+        padding: 2px 6px;
+        font-size: 0.875em;
+    }
+</style>

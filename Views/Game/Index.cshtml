@@ -1,0 +1,178 @@
+@model Jogo_Bolinhas.Models.ViewModels.GameViewModel
+@{
+    ViewData["Title"] = $"Nível {Model.GameState.LevelNumber} - Jogo das Bolinhas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Game Container -->
+<div class="game-container">
+    <!-- Game Header -->
+    <div class="game-header">
+        <div class="game-info">
+            <div class="info-item">
+                <strong>Nível:</strong> 
+                <span id="level-number">@Model.GameState.LevelNumber</span>
+            </div>
+            <div class="info-item">
+                <strong>Movimentos:</strong> 
+                <span id="move-count" data-info="moves">@Model.GameState.MoveCount</span>
+            </div>
+            <div class="info-item">
+                <strong>Tempo:</strong> 
+                <span id="game-time" data-info="time">@Model.FormattedTime</span>
+            </div>
+            <div class="info-item">
+                <strong>Progresso:</strong> 
+                <span id="game-progress">@Model.Progress%</span>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button class="btn-icon" data-action="back" title="Voltar ao Menu">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="btn-icon" data-action="undo" title="Desfazer" 
+                    @(!Model.CanUndo ? "disabled" : "")>
+                <i class="fas fa-undo"></i>
+            </button>
+            <button class="btn-icon" data-action="restart" title="Reiniciar">
+                <i class="fas fa-redo"></i>
+            </button>
+            <button class="btn-icon" data-action="hint" title="Dica">
+                <i class="fas fa-lightbulb"></i>
+            </button>
+            <button class="btn-icon" data-action="settings" title="Configurações">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Status -->
+    <div class="game-status @Model.StatusClass text-center mb-3">
+        <p id="status-message">@Model.StatusMessage</p>
+    </div>
+
+    <!-- Game Board -->
+    <div class="game-board" id="game-board">
+        @for (int i = 0; i < Model.GameState.Tubes.Count; i++)
+        {
+            var tube = Model.GameState.Tubes[i];
+            <div class="tubo" data-tube-id="@tube.Id">
+                @foreach (var ball in tube.Balls)
+                {
+                    <div class="bolinha @ball.Color.ToString().ToLower()" 
+                         data-ball-id="@ball.Id"
+                         data-color="@ball.Color.ToString().ToLower()">
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Game Instructions (for new players) -->
+    <div class="game-instructions text-center mt-4">
+        <p class="text-muted">
+            <i class="fas fa-mouse"></i>
+            Clique em um tubo para selecionar e em outro para mover a bolinha
+        </p>
+    </div>
+</div>
+
+<!-- Victory Modal -->
+<div class="modal" id="victory-modal">
+    <div class="modal-content">
+        <h2>?? Parabéns!</h2>
+        <p>Nível <span id="completed-level"></span> completado!</p>
+        <div id="victory-stats">
+            <!-- Estatísticas serão inseridas via JavaScript -->
+        </div>
+        <div class="modal-buttons">
+            <button class="botao botao-primario" id="next-level-btn">
+                Próximo Nível
+            </button>
+            <button class="botao botao-secundario" onclick="restartGame()">
+                Jogar Novamente
+            </button>
+            <button class="botao botao-secundario" onclick="goToMenu()">
+                Menu Principal
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Pause Modal -->
+<div class="modal" id="pause-modal">
+    <div class="modal-content">
+        <h2>?? Jogo Pausado</h2>
+        <div class="modal-buttons">
+            <button class="botao botao-primario" onclick="resumeGame()">
+                Continuar
+            </button>
+            <button class="botao botao-secundario" onclick="restartGame()">
+                Reiniciar
+            </button>
+            <button class="botao botao-secundario" onclick="goToMenu()">
+                Menu Principal
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Configuração inicial do jogo
+        const gameConfig = @Html.Raw(Model.GameConfigJson);
+        const initialTubes = @Html.Raw(Model.TubesJson);
+        
+        // Inicializar o jogo quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('?? Inicializando jogo...', gameConfig);
+            
+            // Verificar se o objeto global do jogo existe
+            if (typeof window.jogoBolinhas !== 'undefined') {
+                // Carregar estado inicial
+                window.jogoBolinhas.loadGameState(gameConfig, initialTubes);
+            } else {
+                console.warn('?? Engine do jogo não encontrada');
+            }
+        });
+
+        // Funções para os modais
+        function restartGame() {
+            if (confirm('Tem certeza que deseja reiniciar o nível?')) {
+                window.location.reload();
+            }
+        }
+
+        function goToMenu() {
+            if (confirm('Tem certeza que deseja voltar ao menu?')) {
+                window.location.href = '@Url.Action("Menu", "Game")';
+            }
+        }
+
+        function resumeGame() {
+            document.getElementById('pause-modal').classList.remove('show');
+            if (window.jogoBolinhas) {
+                window.jogoBolinhas.resumeGame();
+            }
+        }
+
+        // Controle de pausa via teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                if (window.jogoBolinhas) {
+                    window.jogoBolinhas.togglePause();
+                }
+            }
+        });
+
+        // Detectar quando o usuário sai da aba
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && window.jogoBolinhas) {
+                window.jogoBolinhas.pauseGame();
+            }
+        });
+    </script>
+}
